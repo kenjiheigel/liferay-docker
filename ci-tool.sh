@@ -1,10 +1,20 @@
 #!/bin/bash
 
 function main {
+	local base_dir=$(git rev-parse --show-toplevel)
+
+	if [ -z "${base_dir}" ]
+	then
+		echo "Unable to find base directory."
+
+		exit 1
+	fi
+
+	cd "${base_dir}" || exit 1
+
 	echo "Running local tests."
 	echo ""
-
-	echo "This script was generated on branch LRCI-7139 (ba04023) which is 29 commits ahead of upstream/master."
+	echo "This script was generated on branch LRCI-7139-2 (e41be36) which is 41 commits ahead of upstream/master."
 	echo ""
 
 	local durations=()
@@ -80,7 +90,7 @@ function main {
 	echo ""
 	echo "================================================================================"
 	echo "Summary of results (Total time: $(_format_duration $((${SECONDS} - ${total_start_time})))):"
-	echo "Current branch is 29 commits ahead of upstream/master."
+	echo "Current branch is 41 commits ahead of upstream/master."
 	echo "================================================================================"
 
 	for i in "${!commands_list[@]}"
@@ -102,7 +112,6 @@ function main {
 	done
 
 	echo "================================================================================"
-
 	echo ""
 
 	if [ "${failed_commands}" -eq 0 ]
